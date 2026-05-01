@@ -10,4 +10,7 @@ def index(request):
         task.objects.create(name=a,description=b,priority=c)
         return redirect('index')
     return render(request,'index.html',{'tasks':tasks})
-
+def delete(request,id):
+    task.objects.filter(id=id).delete()
+    return redirect('index')
+    
