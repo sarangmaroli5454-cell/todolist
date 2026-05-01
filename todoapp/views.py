@@ -13,4 +13,8 @@ def index(request):
 def delete(request,id):
     task.objects.filter(id=id).delete()
     return redirect('index')
-    
+def edit(request,id):
+    a=task.objects.get(id=id)
+    a.completed=not a.completed
+    a.save()
+    return redirect('index')
